@@ -8,7 +8,7 @@ const HeroContainer = styled.section`
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: ${({ theme }) => theme.gradients.hero};
+  background: linear-gradient(115deg, #17234F 0%, #243987 58%, #3049A8 100%);
   position: relative;
   overflow: hidden;
   padding: 150px 0 60px;
@@ -29,8 +29,8 @@ const HeroContent = styled.div`
   margin: 0 auto;
   padding: 0 ${({ theme }) => theme.spacing.xl};
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 3rem;
   align-items: center;
   
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
@@ -83,10 +83,9 @@ const HeroStats = styled.div`
 
 const StatItem = styled(motion.div)`
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
   padding: ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.borderRadius.lg};
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   text-align: center;
   
   .number {
@@ -98,7 +97,7 @@ const StatItem = styled(motion.div)`
   }
   
   .label {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.82);
     font-size: 0.9rem;
     margin-top: 5px;
   }
@@ -108,7 +107,7 @@ const HeroImage = styled(motion.div)`
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 390px;
+  min-height: 440px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     display: none;
@@ -116,49 +115,21 @@ const HeroImage = styled(motion.div)`
 `;
 
 const ImpactPanel = styled.div`
-  position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 440px);
-  min-height: 340px;
-  padding: ${({ theme }) => theme.spacing['3xl']};
+  width: min(100%, 560px);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: ${({ theme }) => theme.borderRadius.xl};
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-  box-shadow: 0 24px 60px rgba(5, 12, 38, 0.3);
-  backdrop-filter: blur(14px);
-  text-align: center;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  &::before {
-    width: 290px;
-    height: 290px;
-  }
-
-  &::after {
-    width: 360px;
-    height: 360px;
-    border-color: rgba(249, 130, 31, 0.18);
-  }
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(5, 12, 38, 0.22);
 
   img {
     z-index: 1;
-    width: min(100%, 300px);
-    max-height: 260px;
-    object-fit: contain;
-    padding: ${({ theme }) => theme.spacing.xl};
-    border-radius: ${({ theme }) => theme.borderRadius.lg};
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 16px 40px rgba(5, 12, 38, 0.2);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;
 
@@ -173,15 +144,14 @@ const ButtonGroup = styled.div`
 `;
 
 const VersiculoContainer = styled(motion.div)`
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.08);
   padding: ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.borderRadius.lg};
   border-left: 4px solid ${({ theme }) => theme.colors.secondary};
   margin: ${({ theme }) => theme.spacing.lg} 0;
   
   .versiculo-texto {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.94);
     font-style: italic;
     font-size: 1.1rem;
     font-family: ${({ theme }) => theme.fonts.secondary};
@@ -252,7 +222,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <ImpactPanel>
-            <img src="/logo.png" alt="Fundación Monte Sinaí Chile" />
+            <img src="/images/hero/inicio4.jpeg" alt="Miembros de la Fundación Monte Sinaí Chile" />
           </ImpactPanel>
         </HeroImage>
 

@@ -11,7 +11,7 @@ const ContactContainer = styled.section`
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #FFF8F1;
+  background: #FFEAD7;
   color: ${({ theme }) => theme.colors.dark};
 
   > .container {

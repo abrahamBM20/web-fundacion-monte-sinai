@@ -15,7 +15,7 @@ import { fundacionInfo } from '../../data';
 import Card from '../common/Card';
 
 const AboutContainer = styled.section`
-  background: ${({ theme }) => theme.colors.white};
+  background: #EEF1FF;
 `;
 const HistoriaContainer = styled(motion.div)`
   background: ${({ theme }) => theme.colors.white};
@@ -60,15 +60,45 @@ const HistoriaContainer = styled(motion.div)`
   }
 `;
 
-const HistoriaTextGrid = styled.div`
+const HistoriaLayout = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: ${({ theme }) => theme.spacing.xl};
-  row-gap: ${({ theme }) => theme.spacing.sm};
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: ${({ theme }) => theme.spacing['2xl']};
+  align-items: start;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    gap: ${({ theme }) => theme.spacing.xl};
   }
+`;
+
+const HistoriaTextGrid = styled.div`
+  min-width: 0;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+const HistoriaFigure = styled.figure`
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+  border-radius: ${({ theme }) => theme.borderRadius.md};
+  background: ${({ theme }) => theme.colors.navy};
+  box-shadow: ${({ theme }) => theme.shadows.md};
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
 `;
 
 const HistoriaVersiculo = styled.div`
@@ -195,17 +225,28 @@ const HistoriaSection = () => {
         Nuestra Historia
       </h3>
       
-      <HistoriaTextGrid>
-        {parrafos.map((parrafo, index) => (
-          <p key={index} className="historia-texto">
-            {parrafo.split(/(11 de mayo de 2023|operativos solidarios|integración laboral)/gi).map((fragmento, fragmentoIndex) => (
-              frasesClave.includes(fragmento.toLocaleLowerCase('es'))
-                ? <strong key={fragmentoIndex}>{fragmento}</strong>
-                : fragmento
-            ))}
-          </p>
-        ))}
-      </HistoriaTextGrid>
+      <HistoriaLayout>
+        <HistoriaTextGrid>
+          {parrafos.map((parrafo, index) => (
+            <p key={index} className="historia-texto">
+              {parrafo.split(/(11 de mayo de 2023|operativos solidarios|integración laboral)/gi).map((fragmento, fragmentoIndex) => (
+                frasesClave.includes(fragmento.toLocaleLowerCase('es'))
+                  ? <strong key={fragmentoIndex}>{fragmento}</strong>
+                  : fragmento
+              ))}
+            </p>
+          ))}
+        </HistoriaTextGrid>
+
+        <HistoriaFigure>
+          <img
+            src="/images/galeria/lanzamiento.jpeg"
+            alt="Lanzamiento de la Fundación Monte Sinaí Chile, con una expositora y el logo proyectado en pantalla"
+            loading="lazy"
+            decoding="async"
+          />
+        </HistoriaFigure>
+      </HistoriaLayout>
       
       <HistoriaVersiculo>
         <span className="versiculo">

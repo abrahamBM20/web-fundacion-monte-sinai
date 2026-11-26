@@ -29,9 +29,9 @@ Nuestro propósito es acompañar a las personas de manera cercana, atendiendo su
     direccion: 'Santiago, Chile'
   },
   estadisticas: {
-    familiasAyudadas: 150,
-    voluntarios: 25,
-    proyectos: 12,
+    familiasAyudadas: 40,
+    voluntarios: 10,
+    proyectos: 5,
     años: 3
   }
 };

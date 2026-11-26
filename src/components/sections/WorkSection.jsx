@@ -9,7 +9,7 @@ const WorkContainer = styled.section`
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #F3FAF2;
+  background: #E9F3E5;
 
   .container {
     position: relative;

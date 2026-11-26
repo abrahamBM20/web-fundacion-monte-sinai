@@ -5,7 +5,7 @@ import { equipoDirectiva } from '../../data';
 import Card from '../common/Card';
 
 const TeamContainer = styled.section`
-  background: ${({ theme }) => theme.colors.white};
+  background: #FFF3E6;
 `;
 
 const TeamGrid = styled.div`
