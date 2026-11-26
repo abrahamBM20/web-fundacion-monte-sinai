@@ -1,0 +1,186 @@
+import styled from 'styled-components';
+import { motion } from 'framer-motion';
+import { FaFacebook, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { equipoDirectiva } from '../../data';
+import Card from '../common/Card';
+
+const TeamContainer = styled.section`
+  background: ${({ theme }) => theme.colors.white};
+`;
+
+const TeamGrid = styled.div`
+  width: 100%;
+  max-width: 760px;
+  margin-top: 2rem;
+  margin-right: auto;
+  margin-left: auto;
+`;
+
+const TeamCard = styled(Card)`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xl};
+  padding: ${({ theme }) => theme.spacing.xl};
+  text-align: left;
+  border: 1px solid #E5E7EB;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    flex-direction: column;
+    text-align: center;
+  }
+`;
+
+const TeamDetails = styled.div`
+  flex: 1;
+`;
+
+const TeamImage = styled.div`
+  position: relative;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  border-radius: ${({ theme }) => theme.borderRadius.full};
+  overflow: hidden;
+  border: 4px solid #FDE3CE;
+  background: #FFF3E8;
+
+  &::before {
+    content: ${({ $initials }) => `"${$initials}"`};
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: ${({ theme }) => theme.colors.secondaryDark};
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  
+  img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+const TeamName = styled.h3`
+  margin-bottom: ${({ theme }) => theme.spacing.xs};
+`;
+
+const TeamRole = styled.p`
+  color: ${({ theme }) => theme.colors.secondaryDark};
+  font-weight: 600;
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
+  font-size: 0.95rem;
+`;
+
+const TeamBio = styled.p`
+  font-size: 0.95rem;
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+`;
+
+const SocialLinks = styled.div`
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: ${({ theme }) => theme.spacing.md};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    justify-content: center;
+  }
+`;
+
+const SocialLink = styled.a`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid #E5E7EB;
+  border-radius: ${({ theme }) => theme.borderRadius.full};
+  color: ${({ theme }) => theme.colors.dark};
+  transition: all ${({ theme }) => theme.transitions.fast};
+  
+  &:hover {
+    background: #F3F4F6;
+    border-color: #D1D5DB;
+    color: ${({ theme }) => theme.colors.dark};
+    transform: translateY(-3px);
+  }
+`;
+
+const TeamSection = () => {
+  return (
+    <TeamContainer id="equipo">
+      <div className="container">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          Fundadores y Directiva
+        </motion.h2>
+        
+        <motion.p
+          style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2rem' }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true }}
+        >
+          Conoce al equipo que hace posible esta misión de amor y servicio.
+        </motion.p>
+        
+        <TeamGrid>
+          {equipoDirectiva.map((miembro, index) => (
+            <TeamCard
+              key={miembro.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <TeamImage $initials={miembro.nombre.split(' ').map(nombre => nombre[0]).join('').slice(0, 2)}>
+                <img
+                  src={miembro.foto}
+                  alt={miembro.nombre}
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                />
+              </TeamImage>
+              <TeamDetails>
+                <TeamName>{miembro.nombre}</TeamName>
+                <TeamRole>{miembro.cargo}</TeamRole>
+                <TeamBio>{miembro.bio}</TeamBio>
+                {miembro.redes && (
+                  <SocialLinks>
+                    {miembro.redes.facebook && (
+                      <SocialLink href={miembro.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook de ${miembro.nombre}`}>
+                        <FaFacebook />
+                      </SocialLink>
+                    )}
+                    {miembro.redes.linkedin && (
+                      <SocialLink href={miembro.redes.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${miembro.nombre}`}>
+                        <FaLinkedin />
+                      </SocialLink>
+                    )}
+                    {miembro.redes.email && (
+                      <SocialLink href={`mailto:${miembro.redes.email}`} aria-label={`Email de ${miembro.nombre}`}>
+                        <FaEnvelope />
+                      </SocialLink>
+                    )}
+                  </SocialLinks>
+                )}
+              </TeamDetails>
+            </TeamCard>
+          ))}
+        </TeamGrid>
+      </div>
+    </TeamContainer>
+  );
+};
+
+export default TeamSection;
