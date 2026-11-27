@@ -38,6 +38,10 @@ const HeroContent = styled.div`
     text-align: center;
     gap: 2rem;
   }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    padding: 0 1rem;
+  }
 `;
 
 const HeroText = styled.div`
@@ -77,7 +81,8 @@ const HeroStats = styled.div`
   margin: 0;
   
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 `;
 
@@ -100,6 +105,22 @@ const StatItem = styled(motion.div)`
     color: rgba(255, 255, 255, 0.82);
     font-size: 0.9rem;
     margin-top: 5px;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    padding: 0.7rem 0.35rem;
+    border-radius: ${({ theme }) => theme.borderRadius.md};
+
+    .number {
+      font-size: clamp(1.25rem, 5vw, 1.8rem);
+      line-height: 1.1;
+    }
+
+    .label {
+      margin-top: 0.25rem;
+      font-size: clamp(0.7rem, 3vw, 0.85rem);
+      line-height: 1.2;
+    }
   }
 `;
 

@@ -51,56 +51,73 @@ export const equipoDirectiva = [
   // Agrega más miembros según los conozcas
 ];
 
-// Galería de trabajos realizados (basado en sus publicaciones de Facebook)
+// Galería de trabajos realizados
 export const galeriaTrabajos = [
   {
     id: 1,
     titulo: 'Misión de Navidad',
     descripcion: 'Llevamos alegría y regalos a familias necesitadas durante la temporada navideña.',
-    imagen: '/images/galeria/navidad-1.jpg',
+    imagenes: ['/images/galeria/navidadFundac.jpeg'],
     categoria: 'Misiones',
-    fecha: 'Diciembre 2025'
   },
   {
     id: 2,
     titulo: 'Ayuda Alimentaria',
     descripcion: 'Distribución de alimentos y productos básicos a familias vulnerables de la comunidad.',
-    imagen: '/images/galeria/ayuda-alimentaria-1.jpg',
+    imagenes: [
+      '/images/galeria/allimentosGente.JPG',
+      '/images/galeria/alimentosGente2.jpeg'
+    ],
     categoria: 'Ayuda Social',
-    fecha: 'Noviembre 2025'
   },
   {
     id: 3,
-    titulo: 'Taller de Capacitación',
-    descripcion: 'Talleres de habilidades y emprendimiento para madres solteras de la comunidad.',
-    imagen: '/images/galeria/taller-1.jpg',
+    titulo: 'Capacitación de Uñas',
+    descripcion: 'Taller práctico de manicure para entregar nuevas herramientas y oportunidades laborales.',
+    imagenes: ['/images/galeria/capacitacionUnas.jpeg'],
     categoria: 'Capacitación',
-    fecha: 'Octubre 2025'
   },
   {
     id: 4,
-    titulo: 'Visita a Hogares de Ancianos',
-    descripcion: 'Compartiendo amor y compañía con los adultos mayores de nuestra comunidad.',
-    imagen: '/images/galeria/ancianos-1.jpg',
-    categoria: 'Visitas',
-    fecha: 'Septiembre 2025'
+    titulo: 'Campaña Protección y Dignidad',
+    descripcion: 'Campaña de recolección de pañales para adultos y sábanas para apoyar a personas mayores.',
+    imagenes: ['/images/galeria/visitaAnciano.jpeg'],
+    categoria: 'Campañas solidarias',
+    fecha: 'Septiembre - Octubre'
   },
   {
     id: 5,
-    titulo: 'Jornada de Salud',
-    descripcion: 'Jornada médica gratuita con atención primaria y medicamentos para la comunidad.',
-    imagen: '/images/galeria/salud-1.jpg',
-    categoria: 'Salud',
-    fecha: 'Agosto 2025'
+    titulo: 'Campaña de Ayuda por Incendios',
+    descripcion: 'Reunimos ayuda y artículos de primera necesidad para apoyar a las familias afectadas por los incendios en el sur de Chile.',
+    imagenes: [
+      '/images/galeria/campanaIncendios.jpeg',
+      '/images/galeria/campanaIncendios2.jpg',
+      '/images/galeria/campanaIncendios3.JPG'
+    ],
+    categoria: 'Ayuda Social',
+    fecha: 'Enero 2026'
   },
   {
     id: 6,
-    titulo: 'Campaña Escolar',
-    descripcion: 'Entrega de útiles escolares y mochilas para niños de bajos recursos.',
-    imagen: '/images/galeria/escolar-1.jpg',
-    categoria: 'Educación',
-    fecha: 'Marzo 2025'
-  }
+    titulo: 'Capacitación de Sonido',
+    descripcion: 'Formación práctica en manejo de sonido para fortalecer el trabajo de iglesias y organizaciones comunitarias.',
+    imagenes: [
+      '/images/galeria/capacitacionSonido.jpg',
+      '/images/galeria/capacitacionSonido2.jpg'
+    ],
+    categoria: 'Capacitación'
+  },
+  {
+    id: 7,
+    titulo: 'Alfabetización Digital',
+    descripcion: 'Capacitación en herramientas digitales para promover la autonomía y facilitar la participación en la comunidad.',
+    imagenes: [
+      '/images/galeria/capacitacionADigital.jpeg',
+      '/images/galeria/capacitacionADigiltal2.jpeg',
+      '/images/galeria/capacitacionADigital3.jpeg'
+    ],
+    categoria: 'Capacitación'
+  },
 ];
 
 // Testimonios de personas beneficiadas

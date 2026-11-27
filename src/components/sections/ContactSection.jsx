@@ -5,18 +5,18 @@ import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaInstagram, FaYoutube
 import { fundacionInfo } from '../../data';
 import Button from '../common/Button';
 import Card from '../common/Card';
-import SectionDivider from '../common/SectionDivider';
 
 const ContactContainer = styled.section`
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #FFEAD7;
+  background: #FFF0E1;
   color: ${({ theme }) => theme.colors.dark};
+  padding: 4rem 0;
 
   > .container {
     position: relative;
-    z-index: 2;
+    z-index: 1;
   }
 `;
 
@@ -193,7 +193,6 @@ const ContactSection = () => {
   
   return (
     <ContactContainer id="contacto">
-      <SectionDivider position="top" />
       <div className="container">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

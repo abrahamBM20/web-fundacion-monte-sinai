@@ -15,7 +15,8 @@ import { fundacionInfo } from '../../data';
 import Card from '../common/Card';
 
 const AboutContainer = styled.section`
-  background: #EEF1FF;
+  background: #E8ECFA;
+  padding-bottom: 3.5rem;
 `;
 const HistoriaContainer = styled(motion.div)`
   background: ${({ theme }) => theme.colors.white};
