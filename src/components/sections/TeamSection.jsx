@@ -6,21 +6,38 @@ import Card from '../common/Card';
 
 const TeamContainer = styled.section`
   background: #FFF3E6;
+  padding: 3rem 0;
+
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 2.5rem 0;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    padding: 2rem 0;
+  }
 `;
 
 const TeamGrid = styled.div`
   width: 100%;
-  max-width: 760px;
-  margin-top: 2rem;
-  margin-right: auto;
-  margin-left: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.spacing.lg};
+  margin-top: 1rem;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 const TeamCard = styled(Card)`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing.xl};
-  padding: ${({ theme }) => theme.spacing.xl};
+  gap: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.md};
   text-align: left;
   border: 1px solid #E5E7EB;
 
@@ -36,9 +53,9 @@ const TeamDetails = styled.div`
 
 const TeamImage = styled.div`
   position: relative;
-  flex: 0 0 150px;
-  width: 150px;
-  height: 150px;
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
   border-radius: ${({ theme }) => theme.borderRadius.full};
   overflow: hidden;
   border: 4px solid #FDE3CE;
@@ -65,6 +82,7 @@ const TeamImage = styled.div`
 
 const TeamName = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.xs};
+  overflow-wrap: anywhere;
 `;
 
 const TeamRole = styled.p`
@@ -77,6 +95,12 @@ const TeamRole = styled.p`
 const TeamBio = styled.p`
   font-size: 0.95rem;
   margin-bottom: ${({ theme }) => theme.spacing.md};
+`;
+
+const TeamGroupTitle = styled.h3`
+  margin: 1.5rem 0 0;
+  color: ${({ theme }) => theme.colors.navy};
+  text-align: center;
 `;
 
 const SocialLinks = styled.div`
@@ -111,6 +135,8 @@ const SocialLink = styled.a`
 `;
 
 const TeamSection = () => {
+  const groups = [...new Set(equipoDirectiva.map((miembro) => miembro.grupo))];
+
   return (
     <TeamContainer id="equipo">
       <div className="container">
@@ -120,64 +146,69 @@ const TeamSection = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Fundadores y Directiva
+          Directorio y equipo de apoyo
         </motion.h2>
         
         <motion.p
-          style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2rem' }}
+          style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 1rem' }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           viewport={{ once: true }}
         >
-          Conoce al equipo que hace posible esta misión de amor y servicio.
+          Conoce a las personas que integran el Directorio y apoyan la labor institucional de la fundación.
         </motion.p>
         
-        <TeamGrid>
-          {equipoDirectiva.map((miembro, index) => (
-            <TeamCard
-              key={miembro.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <TeamImage $initials={miembro.nombre.split(' ').map(nombre => nombre[0]).join('').slice(0, 2)}>
-                <img
-                  src={miembro.foto}
-                  alt={miembro.nombre}
-                  onError={(event) => {
-                    event.currentTarget.hidden = true;
-                  }}
-                />
-              </TeamImage>
-              <TeamDetails>
-                <TeamName>{miembro.nombre}</TeamName>
-                <TeamRole>{miembro.cargo}</TeamRole>
-                <TeamBio>{miembro.bio}</TeamBio>
-                {miembro.redes && (
-                  <SocialLinks>
-                    {miembro.redes.facebook && (
-                      <SocialLink href={miembro.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook de ${miembro.nombre}`}>
-                        <FaFacebook />
-                      </SocialLink>
+        {groups.map((grupo) => (
+          <section key={grupo} aria-label={grupo}>
+            <TeamGroupTitle>{grupo}</TeamGroupTitle>
+            <TeamGrid>
+              {equipoDirectiva.filter((miembro) => miembro.grupo === grupo).map((miembro, index) => (
+                <TeamCard
+                  key={miembro.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <TeamImage $initials={miembro.nombre.split(' ').map(nombre => nombre[0]).join('').slice(0, 2)}>
+                    <img
+                      src={miembro.foto}
+                      alt={miembro.nombre}
+                      onError={(event) => {
+                        event.currentTarget.hidden = true;
+                      }}
+                    />
+                  </TeamImage>
+                  <TeamDetails>
+                    <TeamName>{miembro.nombre}</TeamName>
+                    <TeamRole>{miembro.cargo}</TeamRole>
+                    <TeamBio>{miembro.bio}</TeamBio>
+                    {miembro.redes && (
+                      <SocialLinks>
+                        {miembro.redes.facebook && (
+                          <SocialLink href={miembro.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook de ${miembro.nombre}`}>
+                            <FaFacebook />
+                          </SocialLink>
+                        )}
+                        {miembro.redes.linkedin && (
+                          <SocialLink href={miembro.redes.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${miembro.nombre}`}>
+                            <FaLinkedin />
+                          </SocialLink>
+                        )}
+                        {miembro.redes.email && (
+                          <SocialLink href={`mailto:${miembro.redes.email}`} aria-label={`Email de ${miembro.nombre}`}>
+                            <FaEnvelope />
+                          </SocialLink>
+                        )}
+                      </SocialLinks>
                     )}
-                    {miembro.redes.linkedin && (
-                      <SocialLink href={miembro.redes.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${miembro.nombre}`}>
-                        <FaLinkedin />
-                      </SocialLink>
-                    )}
-                    {miembro.redes.email && (
-                      <SocialLink href={`mailto:${miembro.redes.email}`} aria-label={`Email de ${miembro.nombre}`}>
-                        <FaEnvelope />
-                      </SocialLink>
-                    )}
-                  </SocialLinks>
-                )}
-              </TeamDetails>
-            </TeamCard>
-          ))}
-        </TeamGrid>
+                  </TeamDetails>
+                </TeamCard>
+              ))}
+            </TeamGrid>
+          </section>
+        ))}
       </div>
     </TeamContainer>
   );

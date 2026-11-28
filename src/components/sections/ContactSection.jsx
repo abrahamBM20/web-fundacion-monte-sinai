@@ -2,6 +2,7 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import { fundacionInfo } from '../../data';
 import Button from '../common/Button';
 import Card from '../common/Card';
@@ -155,12 +156,30 @@ const TextArea = styled.textarea`
   }
 `;
 
-const SuccessMessage = styled(motion.div)`
-  background: ${({ theme }) => theme.colors.success};
-  color: ${({ theme }) => theme.colors.white};
+const FormStatus = styled(motion.div)`
+  background: ${({ theme }) => theme.colors.softBlue};
+  color: ${({ theme }) => theme.colors.navy};
   padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   margin-top: ${({ theme }) => theme.spacing.md};
+
+  a {
+    color: ${({ theme }) => theme.colors.primary};
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+`;
+
+const PrivacyNotice = styled.p`
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
+  color: ${({ theme }) => theme.colors.gray};
+  font-size: 0.8rem;
+
+  a {
+    color: ${({ theme }) => theme.colors.primary};
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 `;
 
 const ContactSection = () => {
@@ -180,15 +199,12 @@ const ContactSection = () => {
   
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Aquí iría la lógica para enviar el correo
-    console.log('Formulario enviado:', formData);
+    const subject = encodeURIComponent(`Consulta desde el sitio web - ${formData.nombre}`);
+    const body = encodeURIComponent(
+      `Nombre: ${formData.nombre}\nCorreo: ${formData.email}\n\nMensaje:\n${formData.mensaje}`
+    );
+    window.location.href = `mailto:${fundacionInfo.contacto.email}?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
-    
-    // Resetear el formulario después de un tiempo
-    setTimeout(() => {
-      setFormData({ nombre: '', email: '', mensaje: '' });
-      setIsSubmitted(false);
-    }, 5000);
   };
   
   return (
@@ -301,18 +317,24 @@ const ContactSection = () => {
                 />
               </FormGroup>
               
+              <PrivacyNotice>
+                Al continuar, se preparará un borrador en tu aplicación de correo. Consulta nuestra{' '}
+                <Link to="/privacidad">Política de Privacidad</Link>.
+              </PrivacyNotice>
               <Button type="submit" variant="secondary" size="large" style={{ width: '100%' }}>
-                Enviar Mensaje
+                Continuar al correo
               </Button>
-              
+
               {isSubmitted && (
-                <SuccessMessage
+                <FormStatus
+                  role="status"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  ¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.
-                </SuccessMessage>
+                  Confirma el envío desde tu aplicación de correo. Si no se abrió, escríbenos a{' '}
+                  <a href={`mailto:${fundacionInfo.contacto.email}`}>{fundacionInfo.contacto.email}</a>.
+                </FormStatus>
               )}
             </form>
           </ContactForm>

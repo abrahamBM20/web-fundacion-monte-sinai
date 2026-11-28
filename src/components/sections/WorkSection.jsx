@@ -24,24 +24,34 @@ const WorkContainer = styled.section`
 `;
 
 const WorkGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
   margin-top: 2rem;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr;
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
     gap: 1.5rem;
   }
 `;
 
 const WorkCard = styled(Card)`
+  flex: 0 1 calc((100% - 4rem) / 3);
+  min-width: 0;
   overflow: hidden;
   padding: 0;
   border: 1px solid #DCE7D8;
-  
+
   &:hover {
     transform: translateY(-4px);
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    flex-basis: 100%;
   }
 `;
 

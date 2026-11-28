@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { FaHandsHelping } from 'react-icons/fa';
-import { fundacionInfo, versiculos } from '../../data';
+import { fundacionInfo } from '../../data';
 import Button from '../common/Button';
 
 const HeroContainer = styled.section`
@@ -164,31 +164,7 @@ const ButtonGroup = styled.div`
   }
 `;
 
-const VersiculoContainer = styled(motion.div)`
-  background: rgba(255, 255, 255, 0.08);
-  padding: ${({ theme }) => theme.spacing.lg};
-  border-radius: ${({ theme }) => theme.borderRadius.lg};
-  border-left: 4px solid ${({ theme }) => theme.colors.secondary};
-  margin: ${({ theme }) => theme.spacing.lg} 0;
-  
-  .versiculo-texto {
-    color: rgba(255, 255, 255, 0.94);
-    font-style: italic;
-    font-size: 1.1rem;
-    font-family: ${({ theme }) => theme.fonts.secondary};
-  }
-  
-  .versiculo-ref {
-    color: ${({ theme }) => theme.colors.secondary};
-    font-weight: 600;
-    display: block;
-    margin-top: 5px;
-  }
-`;
-
 const HeroSection = () => {
-  const randomVersiculo = versiculos[Math.floor(Math.random() * versiculos.length)];
-  
   return (
     <HeroContainer id="inicio">
       <HeroContent>
@@ -205,15 +181,6 @@ const HeroSection = () => {
             </h1>
             <p>{fundacionInfo.descripcion}</p>
           </motion.div>
-          
-          <VersiculoContainer
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            <span className="versiculo-texto">"{randomVersiculo.texto}"</span>
-            <span className="versiculo-ref">— {randomVersiculo.referencia}</span>
-          </VersiculoContainer>
           
           <ButtonGroup>
             <Button 

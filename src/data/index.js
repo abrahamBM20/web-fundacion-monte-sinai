@@ -40,15 +40,55 @@ Nuestro propósito es acompañar a las personas de manera cercana, atendiendo su
 export const equipoDirectiva = [
   {
     id: 1,
-    nombre: 'Carla Fuentes',
-    cargo: 'Presidenta / Fundadora',
-    foto: '/images/equipo/lissette-garay.jpg',
-    bio: 'Su visión y dedicación han sido fundamentales para el crecimiento de la fundación.',
+    grupo: 'Directorio',
+    nombre: 'Carla Marcela Fuentes Muñoz',
+    cargo: 'Presidenta',
+    foto: '/images/directiva/carla.jpeg',
+    bio: 'Preside las reuniones del Directorio y coordina el seguimiento de sus acuerdos.',
     redes: {
       facebook: 'https://www.facebook.com/lissette.garayoyarce',
     }
   },
-  // Agrega más miembros según los conozcas
+  {
+    id: 2,
+    grupo: 'Directorio',
+    nombre: 'Jonathan Fernando Barrera Flández',
+    cargo: 'Vicepresidente',
+    foto: '/images/directiva/jonathan.jpeg',
+    bio: 'Apoya a la Presidencia y colabora en la coordinación del trabajo del Directorio.'
+  },
+  {
+    id: 3,
+    grupo: 'Directorio',
+    nombre: 'Mauricio Alexis Barrera Flández',
+    cargo: 'Secretario',
+    foto: '/images/directiva/mauricio.jpeg',
+    bio: 'Lleva las actas y mantiene el registro de los acuerdos del Directorio.'
+  },
+  {
+    id: 4,
+    grupo: 'Directorio',
+    nombre: 'Lissette Delfina Moreno Moya',
+    cargo: 'Tesorera',
+    foto: '/images/directiva/lissette.jpeg',
+    bio: 'Supervisa los movimientos de fondos y revisa las rendiciones de recursos.'
+  },
+  {
+    id: 5,
+    grupo: 'Equipo de apoyo institucional',
+    nombre: 'Gary Zurita Alarcón',
+    cargo: 'Relacionador público y contador',
+    foto: '/images/directiva/gary.jpeg',
+    bio: 'Coordina los vínculos institucionales, lleva la contabilidad y prepara balances e informes financieros.'
+  },
+  {
+    id: 6,
+    grupo: 'Equipo de apoyo institucional',
+    nombre: 'Estrella Osses',
+    cargo: 'Representante de los colaboradores',
+    foto: '/images/directiva/estrella-osses.jpg',
+    bio: 'Recoge propuestas e inquietudes de los colaboradores y facilita su participación en las actividades.'
+  }
 ];
 
 // Galería de trabajos realizados

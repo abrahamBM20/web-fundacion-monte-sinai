@@ -5,6 +5,7 @@ import GlobalStyles from './styles/GlobalStyles';
 import { theme } from './styles/theme';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Layout>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/privacidad" element={<PrivacyPolicyPage />} />
               {/* Agrega más rutas aquí si es necesario */}
             </Routes>
           </Layout>
