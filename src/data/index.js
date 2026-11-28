@@ -44,10 +44,7 @@ export const equipoDirectiva = [
     nombre: 'Carla Marcela Fuentes Muñoz',
     cargo: 'Presidenta',
     foto: '/images/directiva/carla.jpeg',
-    bio: 'Preside las reuniones del Directorio y coordina el seguimiento de sus acuerdos.',
-    redes: {
-      facebook: 'https://www.facebook.com/lissette.garayoyarce',
-    }
+    bio: 'Preside las reuniones del Directorio y coordina el seguimiento de sus acuerdos.'
   },
   {
     id: 2,
@@ -86,7 +83,7 @@ export const equipoDirectiva = [
     grupo: 'Equipo de apoyo institucional',
     nombre: 'Estrella Osses',
     cargo: 'Representante de los colaboradores',
-    foto: '/images/directiva/estrella-osses.jpg',
+    foto: '/images/directiva/estrella.jpeg',
     bio: 'Recoge propuestas e inquietudes de los colaboradores y facilita su participación en las actividades.'
   }
 ];

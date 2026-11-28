@@ -100,6 +100,15 @@ const HistoriaFigure = styled.figure`
     object-fit: contain;
   }
 
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #111A3A;
+  }
+
 `;
 
 const HistoriaVersiculo = styled.div`
@@ -240,6 +249,15 @@ const HistoriaSection = () => {
         </HistoriaTextGrid>
 
         <HistoriaFigure>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Video de la Fundación Monte Sinaí Chile"
+          >
+            <source src="/videos/videoFun.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este video.
+          </video>
           <img
             src="/images/galeria/lanzamiento.jpeg"
             alt="Lanzamiento de la Fundación Monte Sinaí Chile, con una expositora y el logo proyectado en pantalla"
