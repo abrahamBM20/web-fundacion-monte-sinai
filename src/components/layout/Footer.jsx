@@ -1,7 +1,6 @@
 import styled from 'styled-components';
 import { FaFacebook, FaInstagram, FaYoutube, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
 import { fundacionInfo } from '../../data';
-import { Link } from 'react-router-dom';
 
 const FooterContainer = styled.footer`
   position: relative;
@@ -106,22 +105,6 @@ const BottomBar = styled.div`
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
   font-size: 0.875rem;
-
-  p {
-    color: rgba(255, 255, 255, 0.8);
-  }
-`;
-
-const PrivacyLink = styled(Link)`
-  display: inline-block;
-  margin-top: ${({ theme }) => theme.spacing.xs};
-  color: rgba(255, 255, 255, 0.9);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.secondaryLight};
-  }
 `;
 
 const Footer = () => {
@@ -191,9 +174,8 @@ const Footer = () => {
       
       <BottomBar>
         <p>© {currentYear} {fundacionInfo.nombre}. Todos los derechos reservados.</p>
-        <PrivacyLink to="/privacidad">Política de Privacidad</PrivacyLink>
         <p style={{ marginTop: '5px', fontSize: '0.75rem' }}>
-          Trazando un camino de esperanza 
+          Trazando un camino de esperanza ❤️
         </p>
       </BottomBar>
     </FooterContainer>

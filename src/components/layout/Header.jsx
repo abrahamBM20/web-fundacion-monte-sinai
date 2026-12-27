@@ -10,10 +10,12 @@ const HeaderContainer = styled.header`
   left: 0;
   right: 0;
   z-index: 1100;
-  background: rgba(255, 255, 255, 0.98);
+  background: ${({ scrolled, theme }) => 
+    scrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.9)'
+  };
   backdrop-filter: blur(10px);
-  box-shadow: ${({ scrolled }) => 
-    scrolled ? '0 4px 18px rgba(17, 26, 58, 0.08)' : 'none'
+  box-shadow: ${({ scrolled, theme }) => 
+    scrolled ? theme.shadows.md : 'none'
   };
   transition: all ${({ theme }) => theme.transitions.normal};
   padding: ${({ scrolled }) => scrolled ? '10px 0' : '20px 0'};
@@ -42,7 +44,7 @@ const Logo = styled(motion.div)`
   gap: 10px;
   
   img {
-    height: 56px;
+    height: 50px;
     width: auto;
   }
   
@@ -158,32 +160,6 @@ const NavLink = styled.a`
   }
 `;
 
-const NavCta = styled(NavLink)`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem 1.15rem;
-  border-radius: ${({ theme }) => theme.borderRadius.full};
-  background: ${({ theme }) => theme.colors.secondary};
-  color: ${({ theme }) => theme.colors.white};
-  font-weight: 700;
-
-  &::after {
-    display: none;
-  }
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.secondaryDark};
-    color: ${({ theme }) => theme.colors.white};
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    display: flex;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-`;
-
 const MenuButton = styled.button`
   display: none;
   background: ${({ isOpen, theme }) => isOpen ? theme.colors.secondary : 'rgba(46, 66, 250, 0.1)'};
@@ -257,7 +233,6 @@ const Header = () => {
           transition={{ duration: 0.5 }}
         >
           <img src="/logo.png" alt={fundacionInfo.nombre} />
-          <span>Monte Sinaí</span>
         </Logo>
         
         <NavLinks isOpen={isOpen}>
@@ -268,23 +243,13 @@ const Header = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              {item.label === 'Contacto' ? (
-                <NavCta
-                  href={item.href}
-                  mobile={isOpen}
-                  onClick={handleNavClick}
-                >
-                  Colaborar
-                </NavCta>
-              ) : (
-                <NavLink 
-                  href={item.href} 
-                  mobile={isOpen}
-                  onClick={handleNavClick}
-                >
-                  {item.label}
-                </NavLink>
-              )}
+              <NavLink 
+                href={item.href} 
+                mobile={isOpen}
+                onClick={handleNavClick}
+              >
+                {item.label}
+              </NavLink>
             </motion.div>
           ))}
         </NavLinks>
